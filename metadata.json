@@ -1,0 +1,6 @@
+{
+  "name": "Amir Hamza — Portfolio & Dashboard",
+  "description": "Bilingual personal website, portfolio, user portal, and administrative control center for Amir Hamza.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

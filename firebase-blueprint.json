@@ -1,0 +1,214 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AmirHamzaPortfolioBlueprint",
+  "description": "Firestore Data Blueprint for Amir Hamza Bilingual Portfolio, User Portal, and Admin Dashboard",
+  "version": "1.0.0",
+  "entities": {
+    "User": {
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "email": { "type": "string", "maxLength": 120, "format": "email" },
+        "displayName": { "type": "string", "maxLength": 100 },
+        "photoURL": { "type": "string", "maxLength": 2048 },
+        "role": { "type": "string", "enum": ["user", "admin"] },
+        "status": { "type": "string", "enum": ["active", "suspended", "pending"] },
+        "bio": { "type": "string", "maxLength": 500 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "location": { "type": "string", "maxLength": 100 },
+        "emailVerified": { "type": "boolean" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" },
+        "lastLoginAt": { "type": "string" }
+      },
+      "required": ["uid", "email", "role", "status"]
+    },
+    "SiteSettings": {
+      "type": "object",
+      "properties": {
+        "websiteTitle": { "type": "string", "maxLength": 120 },
+        "websiteTitleBn": { "type": "string", "maxLength": 120 },
+        "professionEn": { "type": "string", "maxLength": 100 },
+        "professionBn": { "type": "string", "maxLength": 100 },
+        "ownerNameEn": { "type": "string", "maxLength": 100 },
+        "ownerNameBn": { "type": "string", "maxLength": 100 },
+        "heroTaglineEn": { "type": "string", "maxLength": 255 },
+        "heroTaglineBn": { "type": "string", "maxLength": 255 },
+        "aboutTextEn": { "type": "string", "maxLength": 4000 },
+        "aboutTextBn": { "type": "string", "maxLength": 4000 },
+        "profilePhotoUrl": { "type": "string", "maxLength": 2048 },
+        "resumeUrl": { "type": "string", "maxLength": 2048 },
+        "contactEmail": { "type": "string", "maxLength": 120 },
+        "contactPhone": { "type": "string", "maxLength": 50 },
+        "contactLocationEn": { "type": "string", "maxLength": 120 },
+        "contactLocationBn": { "type": "string", "maxLength": 120 },
+        "socialGithub": { "type": "string", "maxLength": 255 },
+        "socialLinkedin": { "type": "string", "maxLength": 255 },
+        "socialTwitter": { "type": "string", "maxLength": 255 },
+        "socialFacebook": { "type": "string", "maxLength": 255 },
+        "seoTitle": { "type": "string", "maxLength": 150 },
+        "seoDescription": { "type": "string", "maxLength": 300 },
+        "maintenanceMode": { "type": "boolean" },
+        "updatedAt": { "type": "string" }
+      }
+    },
+    "Project": {
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64 },
+        "titleEn": { "type": "string", "maxLength": 150 },
+        "titleBn": { "type": "string", "maxLength": 150 },
+        "descriptionEn": { "type": "string", "maxLength": 2000 },
+        "descriptionBn": { "type": "string", "maxLength": 2000 },
+        "tags": { "type": "array", "items": { "type": "string", "maxLength": 40 } },
+        "imageUrl": { "type": "string", "maxLength": 2048 },
+        "demoUrl": { "type": "string", "maxLength": 2048 },
+        "githubUrl": { "type": "string", "maxLength": 2048 },
+        "featured": { "type": "boolean" },
+        "published": { "type": "boolean" },
+        "order": { "type": "number" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["titleEn", "titleBn", "published"]
+    },
+    "Skill": {
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64 },
+        "name": { "type": "string", "maxLength": 80 },
+        "category": { "type": "string", "enum": ["Frontend", "Backend", "Database", "DevOps", "Tools", "Language", "Soft Skills"] },
+        "proficiency": { "type": "number", "minimum": 1, "maximum": 100 },
+        "icon": { "type": "string", "maxLength": 50 },
+        "featured": { "type": "boolean" },
+        "order": { "type": "number" }
+      },
+      "required": ["name", "category", "proficiency"]
+    },
+    "Education": {
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64 },
+        "degreeEn": { "type": "string", "maxLength": 150 },
+        "degreeBn": { "type": "string", "maxLength": 150 },
+        "institutionEn": { "type": "string", "maxLength": 150 },
+        "institutionBn": { "type": "string", "maxLength": 150 },
+        "year": { "type": "string", "maxLength": 40 },
+        "grade": { "type": "string", "maxLength": 50 },
+        "descriptionEn": { "type": "string", "maxLength": 1000 },
+        "descriptionBn": { "type": "string", "maxLength": 1000 },
+        "current": { "type": "boolean" },
+        "order": { "type": "number" }
+      },
+      "required": ["degreeEn", "institutionEn", "year"]
+    },
+    "Achievement": {
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64 },
+        "titleEn": { "type": "string", "maxLength": 150 },
+        "titleBn": { "type": "string", "maxLength": 150 },
+        "issuerEn": { "type": "string", "maxLength": 150 },
+        "issuerBn": { "type": "string", "maxLength": 150 },
+        "date": { "type": "string", "maxLength": 50 },
+        "descriptionEn": { "type": "string", "maxLength": 1000 },
+        "descriptionBn": { "type": "string", "maxLength": 1000 },
+        "certificateUrl": { "type": "string", "maxLength": 2048 },
+        "badge": { "type": "string", "maxLength": 50 }
+      },
+      "required": ["titleEn", "titleBn", "date"]
+    },
+    "BlogPost": {
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64 },
+        "slug": { "type": "string", "maxLength": 100 },
+        "titleEn": { "type": "string", "maxLength": 200 },
+        "titleBn": { "type": "string", "maxLength": 200 },
+        "summaryEn": { "type": "string", "maxLength": 500 },
+        "summaryBn": { "type": "string", "maxLength": 500 },
+        "contentEn": { "type": "string", "maxLength": 20000 },
+        "contentBn": { "type": "string", "maxLength": 20000 },
+        "coverImage": { "type": "string", "maxLength": 2048 },
+        "tags": { "type": "array", "items": { "type": "string", "maxLength": 40 } },
+        "published": { "type": "boolean" },
+        "views": { "type": "number" },
+        "readTime": { "type": "string", "maxLength": 30 },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["titleEn", "titleBn", "published"]
+    },
+    "GalleryItem": {
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64 },
+        "captionEn": { "type": "string", "maxLength": 150 },
+        "captionBn": { "type": "string", "maxLength": 150 },
+        "imageUrl": { "type": "string", "maxLength": 2048 },
+        "category": { "type": "string", "maxLength": 60 },
+        "date": { "type": "string", "maxLength": 50 },
+        "order": { "type": "number" }
+      },
+      "required": ["imageUrl", "captionEn"]
+    },
+    "Message": {
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64 },
+        "name": { "type": "string", "maxLength": 100 },
+        "email": { "type": "string", "maxLength": 120, "format": "email" },
+        "subject": { "type": "string", "maxLength": 200 },
+        "message": { "type": "string", "maxLength": 3000 },
+        "read": { "type": "boolean" },
+        "archived": { "type": "boolean" },
+        "replied": { "type": "boolean" },
+        "replyNotes": { "type": "string", "maxLength": 2000 },
+        "userId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["name", "email", "message"]
+    },
+    "Notification": {
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64 },
+        "userId": { "type": "string", "maxLength": 128 },
+        "titleEn": { "type": "string", "maxLength": 150 },
+        "titleBn": { "type": "string", "maxLength": 150 },
+        "messageEn": { "type": "string", "maxLength": 500 },
+        "messageBn": { "type": "string", "maxLength": 500 },
+        "type": { "type": "string", "enum": ["system", "message", "account", "announcement"] },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["userId", "titleEn", "messageEn"]
+    },
+    "ActivityLog": {
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64 },
+        "adminId": { "type": "string", "maxLength": 128 },
+        "adminEmail": { "type": "string", "maxLength": 120 },
+        "action": { "type": "string", "maxLength": 100 },
+        "details": { "type": "string", "maxLength": 1000 },
+        "recordId": { "type": "string", "maxLength": 128 },
+        "timestamp": { "type": "string" },
+        "ip": { "type": "string", "maxLength": 50 }
+      },
+      "required": ["adminId", "action", "timestamp"]
+    }
+  },
+  "firestore": {
+    "users": { "schema": "User", "access": "owner-read-write, admin-manage" },
+    "siteSettings": { "schema": "SiteSettings", "access": "public-read, admin-manage" },
+    "projects": { "schema": "Project", "access": "public-read-published, admin-manage" },
+    "skills": { "schema": "Skill", "access": "public-read, admin-manage" },
+    "education": { "schema": "Education", "access": "public-read, admin-manage" },
+    "achievements": { "schema": "Achievement", "access": "public-read, admin-manage" },
+    "blog": { "schema": "BlogPost", "access": "public-read-published, admin-manage" },
+    "gallery": { "schema": "GalleryItem", "access": "public-read, admin-manage" },
+    "messages": { "schema": "Message", "access": "public-create, admin-manage, user-read-own" },
+    "notifications": { "schema": "Notification", "access": "user-read-update-own, admin-create" },
+    "activityLogs": { "schema": "ActivityLog", "access": "admin-read-create, immutable" }
+  }
+}
